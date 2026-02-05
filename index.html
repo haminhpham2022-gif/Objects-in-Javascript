@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objects in JS</title>
+</head>
+<body>
+    <h1 style="align-items: center; color: cornflowerblue; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">Student Details</h1>
+    <p id="demo" style="align-items: center; font-family: Arial, Helvetica, sans-serif;"></p>
+    <p id="demo1" style="align-items: center; font-family: Arial, Helvetica, sans-serif;"></p>
+
+    <script>
+        var student={
+            'name':'Penguin',
+            'age':'15',
+            'grade':'Eleven',
+            'country':'Antarctica',
+            'hobby':['Skiing', 'Sleeping', 'Snowballing', 'Eating', 'Swimming']
+        }
+
+        document.getElementById("demo").innerHTML=`My name is ${student.name} and I am ${student.age} years old. I'm currently in grade ${student.grade}. My origin lies in ${student.country} and in my free time I enjoy ${student.hobby}.`
+
+        var text=""
+        for(var key in student){
+            if (Array.isArray(student[key])){
+                text+=`${key}: ${student[key].join(", ")} <br>`;
+            }else{
+                text+=`${key}: ${student[key]} <br>`;
+            }
+
+            document.getElementById("demo1").innerHTML=text;
+        }
+    </script>
+</body>
+</html>
